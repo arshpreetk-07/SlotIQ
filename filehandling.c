@@ -78,6 +78,9 @@ void loadData(void)
 
             // Set initial entry time to zero
             parking[i].entryTime = 0;
+
+            // Set expected exit time to zero because the slot is initially empty
+            parking[i].expectedExitTime = 0;
         }
 
         // No previous revenue exists
