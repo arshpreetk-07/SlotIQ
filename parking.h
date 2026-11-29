@@ -29,6 +29,7 @@ void vehicleExit(void);
 
 int findVehicle(const char number[]);
 int findSmartSlot(int expectedExitTime);
+int isOverstaying(int slotIndex, int currentTime);
 
 
 /* Billing operations - billing.c */

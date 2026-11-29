@@ -225,6 +225,29 @@ void vehicleExit(void)
         return;
     }
 
+/* Smart Overstay Detection */
+if (exitTime > parking[slot].expectedExitTime)
+{
+    int delay = exitTime - parking[slot].expectedExitTime;
+
+    printf("\n===== OVERSTAY ALERT =====\n");
+    printf("Vehicle: %s\n",
+           parking[slot].vehicleNumber);
+
+    printf("Expected Exit: %02d:%02d\n",
+           parking[slot].expectedExitTime / 60,
+           parking[slot].expectedExitTime % 60);
+
+    printf("Actual Exit: %02d:%02d\n",
+           exitTime / 60, exitTime % 60);
+
+    printf("Overstay Duration: %d hours %d minutes\n",
+           delay / 60, delay % 60);
+
+    printf("Warning: Vehicle exceeded expected exit time!\n");
+}
+
+
     // Calculate parking duration and charges
     durationMinutes = exitTime - parking[slot].entryTime;
     fee = calculateFee(durationMinutes);
@@ -249,6 +272,19 @@ void vehicleExit(void)
     printf("Slot %d is now available.\n",
            exitingVehicle.slotNumber);
 }
+
+int isOverstaying(int slotIndex, int currentTime)
+{
+    if (slotIndex < 0 || slotIndex >= MAX_SLOTS)
+        return 0;
+
+    if (parking[slotIndex].occupied == 0)
+        return 0;
+
+    return currentTime >
+           parking[slotIndex].expectedExitTime;
+}
+
 
 
 

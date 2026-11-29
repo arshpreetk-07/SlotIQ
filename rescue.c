@@ -60,7 +60,45 @@ void rescueVehicle(void)
 
     blockerIndex = findBlockingSlot(targetIndex);
 
+if (blockerIndex != -1)
+{
+    int currentTime;
+
+    printf("\nEnter current time (HHMM, e.g. 1600): ");
+
+    if (scanf("%d", &currentTime) != 1)
+    {
+        printf("Invalid time!\n");
+        return;
+    }
+
+    int hours = currentTime / 100;
+    int minutes = currentTime % 100;
+
+    if (hours > 23 || minutes > 59 ||
+        hours < 0 || minutes < 0)
+    {
+        printf("Invalid time!\n");
+        return;
+    }
+
+    currentTime = hours * 60 + minutes;
+
+    if (isOverstaying(blockerIndex, currentTime))
+    {
+        printf("\nOVERSTAYING BLOCKER DETECTED!\n");
+        printf("Vehicle: %s\n",
+               parking[blockerIndex].vehicleNumber);
+        printf("Expected Exit: %02d:%02d\n",
+               parking[blockerIndex].expectedExitTime / 60,
+               parking[blockerIndex].expectedExitTime % 60);
+    }
+}
+
+
+
     printf("\n===== RESCUE REPORT =====\n");
+
 
     if (blockerIndex == -1)
     {
