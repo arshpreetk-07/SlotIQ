@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+# Compiled files
+*.o
+slotiq
+
+# Generated parking records
+parking.dat
