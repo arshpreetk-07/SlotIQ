@@ -24,7 +24,7 @@ int findVehicle(const char number[])
 
 
 
-int findSmartSlot(int expectedExitTime)
+int findSmartSlot(int entryTime, int expectedExitTime)
 {
     int i;
 
@@ -48,17 +48,21 @@ int findSmartSlot(int expectedExitTime)
         }
     }
 
-    // Third preference: outer tandem slots
-    for (i = 1; i < 4; i += 2)
+     
+/* Third preference: Compatible outer tandem slots */
+for (i = 1; i < 4; i += 2)
+{
+    if (parking[i].occupied == 0 &&
+        parking[i - 1].occupied == 1 &&
+        !isOverstaying(i - 1, entryTime) &&
+        expectedExitTime <
+            parking[i - 1].expectedExitTime)
     {
-        if (parking[i].occupied == 0 &&
-            parking[i - 1].occupied == 1 &&
-            expectedExitTime <
-                parking[i - 1].expectedExitTime)
-        {
-            return i;
-        }
+        return i;
     }
+}
+
+    
 
     // No suitable slot available
     return -1;
@@ -146,7 +150,7 @@ if (expectedExitTime == -1){
     }
 
     // Find a suitable parking slot
-    slot = findSmartSlot(expectedExitTime);
+    slot = findSmartSlot(entryTime, expectedExitTime);
 
     if (slot == -1)
     {
