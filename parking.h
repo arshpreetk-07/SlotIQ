@@ -15,6 +15,7 @@ typedef struct {
     int slotNumber;
     int occupied;
     int entryTime;
+    int expectedExitTime; 
 } Vehicle;
 
 /* Shared parking data */
@@ -25,6 +26,10 @@ extern int totalExits;
 /* Core parking operations - parking.c */
 void vehicleEntry(void);
 void vehicleExit(void);
+
+int findVehicle(const char number[]);
+int findSmartSlot(int expectedExitTime);
+
 
 /* Billing operations - billing.c */
 float calculateFee(int durationMinutes);
@@ -44,5 +49,6 @@ void rescueVehicle(void);
 /* File handling - filehandling.c */
 void saveData(void);
 void loadData(void);
+
 
 #endif

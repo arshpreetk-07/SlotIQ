@@ -3,66 +3,81 @@
 #include <string.h>
 #include "parking.h"
 
+// Returns the blocking vehicle's array index,
+// or -1 when no vehicle is blocking.
 int findBlockingSlot(int slotIndex)
 {
-    if (slotIndex == 1 && parking[1].occupied == 1)
-    {
-        return 2;
-    }
+    int blockerIndex = -1;
 
-    if (slotIndex == 3 && parking[3].occupied == 1)
-    {
-        return 4;
-    }
+    if (slotIndex < 0 || slotIndex >= MAX_SLOTS)
+        return -1;
 
-    return 0;
+    // Slot 2 blocks Slot 1
+    if (slotIndex == 0)
+        blockerIndex = 1;
+
+    // Slot 4 blocks Slot 3
+    else if (slotIndex == 2)
+        blockerIndex = 3;
+
+    if (blockerIndex == -1)
+        return -1;
+
+    if (parking[blockerIndex].occupied == 1)
+        return blockerIndex;
+
+    return -1;
 }
 
+// Rescue report
 void rescueVehicle(void)
 {
     char number[MAX_NUMBER_LENGTH];
-    int i, found = 0;
-    int targetSlot, blockingSlot;
+    int targetIndex, blockerIndex;
 
-    printf("\n===== VEHICLE RESCUE =====");
-    printf("\nEnter vehicle number: ");
-    scanf("%19s", number);
+    printf("\n===== SLOT IQ VEHICLE RESCUE =====\n");
+    printf("Enter vehicle number: ");
 
-    for (i = 0; i < MAX_SLOTS; i++)
+    if (scanf("%19s", number) != 1)
     {
-        if (parking[i].occupied == 1 &&
-            strcmp(parking[i].vehicleNumber, number) == 0)
-        {
-            targetSlot = parking[i].slotNumber;
-            found = 1;
-            break;
-        }
-    }
-
-    if (found == 0)
-    {
-        printf("\nVehicle Not Found!");
+        printf("Invalid vehicle number!\n");
         return;
     }
 
-    printf("\nVehicle Number: %s", number);
-    printf("\nTarget Slot: %d", targetSlot);
+    targetIndex = findVehicle(number);
 
-    blockingSlot = findBlockingSlot(targetSlot);
-
-    printf("\n\n===== RESCUE REPORT =====");
-
-    if (blockingSlot == 0)
+    if (targetIndex == -1)
     {
-        printf("\nNo vehicles blocking!");
-        printf("\nVehicle can exit safely.");
+        printf("Vehicle not found!\n");
+        return;
+    }
+
+    printf("\nTarget Vehicle: %s\n",
+           parking[targetIndex].vehicleNumber);
+
+    printf("Target Slot: %d\n",
+           parking[targetIndex].slotNumber);
+
+    blockerIndex = findBlockingSlot(targetIndex);
+
+    printf("\n===== RESCUE REPORT =====\n");
+
+    if (blockerIndex == -1)
+    {
+        printf("No vehicle is blocking the exit.\n");
+        printf("Vehicle can exit safely.\n");
     }
     else
     {
-        printf("\nVehicle in Slot %d is blocking!", blockingSlot);
-        printf("\nMove the blocking vehicle first.");
+        printf("WARNING: EXIT BLOCKED!\n");
+
+        printf("Blocking Vehicle: %s\n",
+               parking[blockerIndex].vehicleNumber);
+
+        printf("Blocking Slot: %d\n",
+               parking[blockerIndex].slotNumber);
+
+        printf("Suggested Action:\n");
+        printf("Move the blocking vehicle first.\n");
     }
-
-    printf("\n");
 }
-
