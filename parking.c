@@ -64,6 +64,42 @@ int findSmartSlot(int expectedExitTime)
     return -1;
 }
 
+int readTime(void)
+{
+    int hours, minutes;
+    char input[50];
+    char extra;
+
+    while (1)
+    {
+        printf("Enter time (HH:MM, 24-hour): ");
+
+        if (scanf("%49s", input) != 1)
+        {
+            return -1;
+        }
+
+        // Check format and reject extra characters
+        if (sscanf(input, "%d:%d%c",
+                   &hours, &minutes, &extra) != 2)
+        {
+            printf("Invalid format! Example: 09:30\n");
+            continue;
+        }
+
+        // Validate time range
+        if (hours < 0 || hours > 23 ||
+            minutes < 0 || minutes > 59)
+        {
+            printf("Invalid time! Try again.\n");
+            continue;
+        }
+
+        // Convert to minutes internally
+        return hours * 60 + minutes;
+    }
+}
+
 void vehicleEntry(void)
 {
     char number[MAX_NUMBER_LENGTH];
@@ -83,19 +119,22 @@ void vehicleEntry(void)
         return;
     }
 
-    printf("Enter entry time (0-1439 minutes): ");
-    if (scanf("%d", &entryTime) != 1)
-    {
-        printf("Invalid entry time!\n");
-        return;
-    }
+    
+printf("\nENTRY TIME\n");
+entryTime = readTime();
 
-    printf("Enter expected exit time (0-1439 minutes): ");
-    if (scanf("%d", &expectedExitTime) != 1)
-    {
-        printf("Invalid exit time!\n");
-        return;
-    }
+if (entryTime == -1)
+    return;
+
+printf("\nEXPECTED EXIT TIME\n");
+expectedExitTime = readTime();
+
+if (expectedExitTime == -1){
+    return;
+
+}
+    
+
 
     // Same-day parking validation
     if (entryTime < 0 || entryTime >= 1440 ||
@@ -132,5 +171,84 @@ void vehicleEntry(void)
     // Save records using Raima's file handling
     saveData();
 }
+
+void vehicleExit(void)
+{
+    char number[MAX_NUMBER_LENGTH];
+    int slot, blocker;
+    int exitTime, durationMinutes;
+    float fee;
+    Vehicle exitingVehicle;
+
+    printf("\n===== VEHICLE EXIT =====\n");
+
+    printf("Enter vehicle number: ");
+    if (scanf("%19s", number) != 1)
+        return;
+
+    // Find the vehicle
+    slot = findVehicle(number);
+
+    if (slot == -1)
+    {
+        printf("Vehicle not found!\n");
+        return;
+    }
+
+    // Check whether another vehicle blocks the exit
+    blocker = findBlockingSlot(slot);
+
+    if (blocker != -1)
+    {
+        printf("\nEXIT BLOCKED!\n");
+        printf("Blocking vehicle: %s\n",
+               parking[blocker].vehicleNumber);
+        printf("Blocking slot: %d\n",
+               parking[blocker].slotNumber);
+        printf("Please clear the blocking slot first.\n");
+        return;
+    }
+
+    printf("\nACTUAL EXIT TIME\n");
+
+    exitTime = readTime();
+
+    if (exitTime == -1)
+        {
+            return;
+        }
+
+    if (exitTime <= parking[slot].entryTime ||
+        exitTime >= 1440)
+    {
+        printf("Invalid exit time range!\n");
+        return;
+    }
+
+    // Calculate parking duration and charges
+    durationMinutes = exitTime - parking[slot].entryTime;
+    fee = calculateFee(durationMinutes);
+
+    // Keep a copy for the receipt
+    exitingVehicle = parking[slot];
+
+    // Generate receipt
+    printReceipt(&exitingVehicle, durationMinutes, fee);
+
+    // Update revenue and completed exits
+    totalRevenue += fee;
+    totalExits++;
+
+    // Free the parking slot
+    parking[slot] = (Vehicle){0};
+
+    // Save updated parking records
+    saveData();
+
+    printf("\nVehicle exited successfully!\n");
+    printf("Slot %d is now available.\n",
+           exitingVehicle.slotNumber);
+}
+
 
 
