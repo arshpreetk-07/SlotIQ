@@ -1,12 +1,17 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 #include "parking.h"
+
 
 // Shared parking data
 Vehicle parking[MAX_SLOTS] = {0};
 float totalRevenue = 0.0f;
 int totalExits = 0;
+int demoMode = 0;
+
+
 
 int findVehicle(const char number[])
 {
@@ -100,6 +105,24 @@ int readTime(void)
         return hours * 60 + minutes;
     }
 }
+int getCurrentTime(void)
+{
+    // Demo Mode
+    if (demoMode == 1)
+    {
+        printf("[DEMO MODE] Enter simulated current time:\n");
+        return readTime();
+    }
+
+    // Normal Mode - automatic system time
+    time_t now;
+    struct tm *localTime;
+
+    time(&now);
+    localTime = localtime(&now);
+
+    return localTime->tm_hour * 60 + localTime->tm_min;
+}
 
 void vehicleEntry(void)
 {
@@ -121,11 +144,11 @@ void vehicleEntry(void)
     }
 
     
-printf("\nENTRY TIME\n");
-entryTime = readTime();
+entryTime = getCurrentTime();
 
-if (entryTime == -1)
-    return;
+printf("\nEntry Time: %02d:%02d (Automatically recorded)\n",
+       entryTime / 60,
+       entryTime % 60);
 
 printf("\nEXPECTED EXIT TIME\n");
 expectedExitTime = readTime();
@@ -209,14 +232,11 @@ void vehicleExit(void)
         return;
     }
 
-    printf("\nACTUAL EXIT TIME\n");
+   exitTime = getCurrentTime();
 
-    exitTime = readTime();
-
-    if (exitTime == -1)
-        {
-            return;
-        }
+printf("\nActual Exit Time: %02d:%02d (Automatically recorded)\n",
+       exitTime / 60,
+       exitTime % 60);
 
     if (exitTime <= parking[slot].entryTime ||
         exitTime >= 1440)

@@ -3,16 +3,35 @@
 #include "parking.h"
 
 int main(void) {
-    int choice;
+    int choice = 0;
+    int mode;
 //the main dashboard
     loadData();
+    printf("\n====================================\n");
+printf("          SLOT IQ MODE\n");
+printf("====================================\n");
+printf("1. Normal Mode\n");
+printf("2. Demo / Simulation Mode\n");
+printf("Select mode: ");
+
+scanf("%d", &mode);
+
+if (mode == 2)
+{
+    demoMode = 1;
+    printf("\nDemo Mode activated.\n");
+}
+else
+{
+    demoMode = 0;
+    printf("\nNormal Mode activated.\n");
+}
 
     do {
         printf("\n====================================\n");
         printf("         SLOT IQ - PARKING SYSTEM    \n");
         printf("           TEAM PROMPT PIRATES      \n");
         printf("====================================\n");
-
         printf("\n1. Vehicle Entry");
         printf("\n2. Vehicle Exit");
         printf("\n3. View Parking Dashboard");

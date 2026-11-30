@@ -10,7 +10,7 @@ void showDashboard(void)
     printf("\n===== PARKING DASHBOARD =====\n");
     for (i = 0; i < MAX_SLOTS; i++)
     {
-        printf("\nSlot %d: ", parking[i].slotNumber);
+        printf("\nSlot %d: ", i + 1);
 
         if (parking[i].occupied == 1)
         {
