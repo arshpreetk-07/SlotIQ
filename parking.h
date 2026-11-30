@@ -23,11 +23,9 @@ extern int totalExits;
 //functions used in parking.c
 void vehicleEntry(void);
 void vehicleExit(void);
-
 int findVehicle(const char number[]);
 int findSmartSlot(int entryTime, int expectedExitTime);
 int isOverstaying(int slotIndex, int currentTime);
-
 
 // functions used in billing.c 
 float calculateFee(int durationMinutes);
