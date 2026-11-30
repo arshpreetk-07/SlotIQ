@@ -20,12 +20,15 @@ typedef struct {
 extern Vehicle parking[MAX_SLOTS];
 extern float totalRevenue;
 extern int totalExits;
+extern int demoMode;
 //functions used in parking.c
 void vehicleEntry(void);
 void vehicleExit(void);
 int findVehicle(const char number[]);
 int findSmartSlot(int entryTime, int expectedExitTime);
 int isOverstaying(int slotIndex, int currentTime);
+int getCurrentTime(void);
+
 
 // functions used in billing.c 
 float calculateFee(int durationMinutes);
