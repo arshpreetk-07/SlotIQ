@@ -25,7 +25,6 @@ void saveData(void)
         // Stop the function because saving cannot continue
         return;
     }
-
     // Save the complete parking array into the file
     // This stores all 10 Vehicle structures
     fwrite(parking, sizeof(Vehicle), MAX_SLOTS, file);
