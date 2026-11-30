@@ -7,17 +7,15 @@
 void showDashboard(void)
 {
     int i;
-
     printf("\n===== PARKING DASHBOARD =====\n");
-
     for (i = 0; i < MAX_SLOTS; i++)
     {
         printf("\nSlot %d: ", parking[i].slotNumber);
 
         if (parking[i].occupied == 1)
         {
-            printf("Occupied");
-            printf(" - %s", parking[i].vehicleNumber);
+        printf("Occupied");
+        printf(" - %s", parking[i].vehicleNumber);
         }
         else
         {
@@ -34,21 +32,20 @@ void searchVehicle(void)
 {
     char number[MAX_NUMBER_LENGTH];
     int i, found = 0;
-
     printf("\nEnter vehicle number: ");
     scanf("%19s", number);
 
     for (i = 0; i < MAX_SLOTS; i++)
     {
         if (strcmp(parking[i].vehicleNumber, number) == 0 &&
-            parking[i].occupied == 1)
+        parking[i].occupied == 1)
         {
-            printf("\nVehicle Found!");
-            printf("\nVehicle Number: %s", parking[i].vehicleNumber);
-            printf("\nSlot Number: %d", parking[i].slotNumber);
+        printf("\nVehicle Found!");
+        printf("\nVehicle Number: %s", parking[i].vehicleNumber);
+        printf("\nSlot Number: %d", parking[i].slotNumber);
 
-            found = 1;
-            break;
+        found = 1;
+        break;
         }
     }
 
