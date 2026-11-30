@@ -94,11 +94,7 @@ if (blockerIndex != -1)
     }
 }
 
-
-
     printf("\n===== RESCUE REPORT =====\n");
-
-
     if (blockerIndex == -1)
     {
     printf("No vehicle is blocking the exit.\n");

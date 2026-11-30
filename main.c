@@ -4,8 +4,7 @@
 
 int main(void) {
     int choice;
-
-    // Load previously saved parking records
+//the main dashboard
     loadData();
 
     do {

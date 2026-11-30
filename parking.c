@@ -81,9 +81,7 @@ int readTime(void)
         if (scanf("%49s", input) != 1)
         {
             return -1;
-        }
-
-        // Check format and reject extra characters
+        } 
         if (sscanf(input, "%d:%d%c",
                    &hours, &minutes, &extra) != 2)
         {
@@ -91,15 +89,14 @@ int readTime(void)
             continue;
         }
 
-        // Validate time range
+        
         if (hours < 0 || hours > 23 ||
-            minutes < 0 || minutes > 59)
-        {
-            printf("Invalid time! Try again.\n");
-            continue;
+            minutes < 0 || minutes > 59) {
+                printf("Invalid time! Try again.\n");
+                continue;
         }
 
-        // Convert to minutes internally
+        // Converting time to minutes for easy calculation
         return hours * 60 + minutes;
     }
 }
@@ -256,10 +253,9 @@ if (exitTime > parking[slot].expectedExitTime)
     durationMinutes = exitTime - parking[slot].entryTime;
     fee = calculateFee(durationMinutes);
 
-    // Keep a copy for the receipt
     exitingVehicle = parking[slot];
 
-    // Generate receipt
+   
     printReceipt(&exitingVehicle, durationMinutes, fee);
 
     // Update revenue and completed exits
