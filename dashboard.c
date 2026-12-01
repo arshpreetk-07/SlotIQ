@@ -19,7 +19,7 @@ void showDashboard(void)
         }
         else
         {
-            printf("Empty");
+             printf("Empty");
         }
     }
 

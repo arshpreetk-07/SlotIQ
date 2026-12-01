@@ -10,7 +10,7 @@ int findBlockingSlot(int slotIndex)
     int blockerIndex = -1;
 
     if (slotIndex < 0 || slotIndex >= MAX_SLOTS)
-    return -1;
+     return -1;
 
     // Slot 2 blocks Slot 1
     if (slotIndex == 0)
